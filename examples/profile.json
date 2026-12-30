@@ -1,0 +1,15 @@
+{
+  "name": "Payment service",
+  "environment": "Local",
+  "targets": [
+    {
+      "name": "JBOSS-01",
+      "url": "http://127.0.0.1:8080/myapp/health",
+      "expected_min": 200,
+      "expected_max": 299,
+      "timeout": 5,
+      "max_latency_ms": 2000,
+      "max_regression_ms": 500
+    }
+  ]
+}

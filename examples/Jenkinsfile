@@ -1,0 +1,34 @@
+// Illustrative Linux Jenkins pipeline. Supply your own approved profile, credentials
+// and deployment procedure. This sample intentionally refuses to deploy.
+pipeline {
+    agent any
+    parameters {
+        string(name: 'CHANGE_ID', defaultValue: 'CHG-EXAMPLE', description: 'Unique change ID')
+    }
+    environment {
+        VALIDATOR_DATA = 'validator-data'
+    }
+    stages {
+        stage('Pre-deployment validation') {
+            steps {
+                sh 'python -m deployvalidator pre --change "$CHANGE_ID" --config profile.json --data-dir "$VALIDATOR_DATA"'
+            }
+        }
+        stage('Approved deployment') {
+            steps {
+                error('Replace this example stage with your approved deployment procedure.')
+            }
+        }
+        stage('Post-deployment validation') {
+            steps {
+                sh 'python -m deployvalidator post --change "$CHANGE_ID" --data-dir "$VALIDATOR_DATA"'
+            }
+        }
+    }
+    post {
+        always {
+            // Store only in a restricted, approved workspace. Do not publicly archive.
+            sh(returnStatus: true, script: 'python -m deployvalidator report --change "$CHANGE_ID" --data-dir "$VALIDATOR_DATA" --format html --output report.html')
+        }
+    }
+}
